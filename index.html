@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidate File — ATS Resume Analyzer</title>
+<meta name="description" content="Paste a resume and a job posting to see the keyword match an ATS would run — entirely in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="desk">
+
+  <div class="folder-tab"><span>CANDIDATE FILE</span></div>
+
+  <header class="masthead">
+    <p class="eyebrow">// Resume Parsing &amp; Analysis System</p>
+    <h1>Will your resume<br>clear the scanner?</h1>
+    <p class="lede">Drop in a resume and a job posting. This runs the same kind of keyword match an applicant-tracking system runs before a human ever opens the file — right here in your browser, nothing uploaded anywhere.</p>
+  </header>
+
+  <main>
+    <section class="intake">
+      <div class="paper-card">
+        <div class="paper-card__head">
+          <span class="clip" aria-hidden="true"></span>
+          <h2>Resume</h2>
+          <label class="upload-btn">
+            Upload PDF
+            <input type="file" id="resumeFile" accept="application/pdf" hidden>
+          </label>
+        </div>
+        <textarea id="resumeText" placeholder="Paste your resume text here, or upload a PDF above…"></textarea>
+        <div class="paper-card__foot"><span id="resumeCount">0 words</span></div>
+      </div>
+
+      <div class="paper-card">
+        <div class="paper-card__head">
+          <span class="staple" aria-hidden="true"></span>
+          <h2>Job Posting</h2>
+        </div>
+        <textarea id="jobText" placeholder="Paste the target job description here…"></textarea>
+        <div class="paper-card__foot"><span id="jobCount">0 words</span></div>
+      </div>
+    </section>
+
+    <div class="run-row">
+      <button id="analyzeBtn" class="stamp-btn"><span>Run Analysis</span></button>
+      <p id="errorMsg" class="error-msg" hidden>Add text to both the resume and the job posting first.</p>
+    </div>
+
+    <section class="scan-stage" id="scanStage" hidden aria-live="polite">
+      <div class="scan-doc">
+        <div class="scan-doc__lines" id="scanLines"></div>
+        <div class="scan-line"></div>
+      </div>
+      <p class="scan-caption">scanning for keyword matches…</p>
+    </section>
+
+    <section class="results" id="results" hidden aria-live="polite">
+
+      <div class="verdict">
+        <div class="gauge">
+          <svg viewBox="0 0 120 120">
+            <circle class="gauge-track" cx="60" cy="60" r="52"></circle>
+            <circle class="gauge-fill" id="gaugeFill" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="gauge-label">
+            <span id="scorePct">0%</span>
+            <small>keyword match</small>
+          </div>
+        </div>
+        <div class="verdict-stamp" id="verdictStamp">
+          <span id="verdictText">REVIEW</span>
+        </div>
+        <p class="verdict-sub" id="verdictSub"></p>
+      </div>
+
+      <div class="keyword-panels">
+        <div class="kw-panel kw-panel--found">
+          <h3><span class="kw-icon">✓</span> Found in your resume <span class="kw-count" id="foundCount">0</span></h3>
+          <div class="kw-tags" id="foundTags"></div>
+        </div>
+        <div class="kw-panel kw-panel--missing">
+          <h3><span class="kw-icon">✕</span> Missing from your resume <span class="kw-count" id="missingCount">0</span></h3>
+          <div class="kw-tags" id="missingTags"></div>
+        </div>
+      </div>
+
+      <div class="checklist-panel">
+        <h3>Format check</h3>
+        <ul class="checklist" id="checklist"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built by <a href="https://github.com/abhinayvadde" target="_blank" rel="noopener">Abhinay Vadde</a> · client-side resume↔job keyword matcher · no data leaves this page</p>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
